@@ -59,7 +59,7 @@ function Assert-DLPath([string]$Path,[switch]$AllowMissingLeaf) {
         $Path -match '[\x00-\x1f*?"<>|]' -or $Path -match '[ .](?:\\|$)' -or $Path.Contains('/')) { throw "Unsafe path: $Path" }
     $p = [IO.Path]::GetFullPath($Path)
     if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($p)).DriveType -ne 'Fixed') { throw "Not a fixed local drive: $p" }
-    if ($AllowMissingLeaf -and !(Test-Path -LiteralPath $p)) { $p = Split-Path -LiteralPath $p -Parent }
+    if ($AllowMissingLeaf -and !(Test-Path -LiteralPath $p)) { $p = Split-Path -LiteralPath $p }
     while ($p) {
         $item = Get-Item -LiteralPath $p -Force
         if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Reparse path: $p" }

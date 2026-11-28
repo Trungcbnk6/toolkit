@@ -44,7 +44,7 @@ try {
         $Hash -and $byHash.ContainsKey($Hash) -and $byHash[$Hash].SafeForAutomaticQuarantine
     }
     function Test-DLBundle([string]$File) {
-        $folder=Split-Path -LiteralPath $File -Parent
+        $folder=Split-Path -LiteralPath $File
         $proxy=Read-Hash (Join-Path $folder 'dwmapi.dll')
         $engine=Read-Hash (Join-Path $folder 'PdfEngine.dll')
         $proxy -and $engine -and $byHash.ContainsKey($proxy) -and $byHash.ContainsKey($engine) -and
@@ -237,5 +237,6 @@ try {
 } catch {
     if ($PassThru) { throw }
     [Console]::Error.WriteLine($_.ToString())
+    if ($_.InvocationInfo) { [Console]::Error.WriteLine($_.InvocationInfo.PositionMessage) }
     exit 90
 }

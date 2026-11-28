@@ -72,7 +72,7 @@ $planFiles=@(foreach ($row in $files) {
     $streams=@(Get-DLStreams $row.Path)
     $ioc=@($catalog | Where-Object SHA256 -eq $row.SHA256)[0]
     if ($ioc.Classification -eq 'Legitimate-but-abused' -or $row.Kind -eq 'BundleCompanion') {
-        $parent=Split-Path -LiteralPath $row.Path -Parent
+        $parent=Split-Path -LiteralPath $row.Path
         foreach ($name in 'dwmapi.dll','PdfEngine.dll') {
             $peer=Join-Path $parent $name
             Assert-DLPath $peer
@@ -127,7 +127,7 @@ try {
         if (!$PSCmdlet.ShouldProcess($f.Original,'Move exact file into quarantine')) { continue }
         Assert-DLPath $f.Original
         if ((Get-DLHash $f.Original) -ne $f.SHA256) { throw "Artifact changed: $($f.Original)" }
-        New-Item -ItemType Directory -Path (Split-Path -LiteralPath $f.Destination -Parent) | Out-Null
+        New-Item -ItemType Directory -Path (Split-Path -LiteralPath $f.Destination) | Out-Null
         Add-Journal "MOVE planned $($f.Original) => $($f.Destination)"
         [IO.File]::Move($f.Original,$f.Destination)
         $fileAcl=[Security.AccessControl.FileSecurity]::new()

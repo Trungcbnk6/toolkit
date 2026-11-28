@@ -21,3 +21,4 @@ Invoke-DLeonaResponse.ps1: parser OK
 Remove-DLeona.ps1: parser OK
 Rollback-DLeona.ps1: parser OK
 Verify-DLeonaRemoval.ps1: parser OK
+PASS Split-Path literal parent fixture
