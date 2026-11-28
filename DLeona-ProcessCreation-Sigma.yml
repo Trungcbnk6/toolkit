@@ -1,0 +1,15 @@
+title: DLeona worker startup indicators
+id: 2492be4b-611a-56c9-8348-535bc9e8b456
+status: experimental
+description: Correlate the image with the confirmed surrounding DLLs.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: \PdfWorker.exe
+    CommandLine|contains: --ce-startup
+  condition: selection
+falsepositives:
+- Authorized incident validation or an unrelated tool using the same name and argument
+level: high

@@ -1,0 +1,16 @@
+title: DLeona Run value pointing at worker
+id: 01862692-a34b-5219-85f7-68b67b6b90e0
+status: experimental
+description: Check the target hash and adjacent DLLs.
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: \Software\Microsoft\Windows\CurrentVersion\Run\SumatraPDF
+      Components
+    Details|contains: \PdfWorker.exe
+  condition: selection
+falsepositives:
+- Unrelated software reusing both names or authorized validation
+level: high

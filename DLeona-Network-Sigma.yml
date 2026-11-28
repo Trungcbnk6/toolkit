@@ -1,0 +1,20 @@
+title: Telegram DNS from DLeona-named executable
+id: fa7d488d-c7a3-5e7a-a881-3070d9add476
+status: experimental
+description: Context only. Correlate the same process GUID and time with module hashes
+  and upload artifacts.
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  query:
+    EventID: 22
+    QueryName: api.telegram.org
+  image:
+    Image|endswith:
+    - \DLeonaBoutique2026.exe
+    - \PdfWorker.exe
+  condition: query and image
+falsepositives:
+- Renamed legitimate Telegram-capable software or authorized incident validation
+level: medium

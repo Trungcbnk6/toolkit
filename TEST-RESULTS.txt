@@ -1,0 +1,22 @@
+PASS model: clean host simulation
+PASS model: sample-only
+PASS model: confirmed hash execution
+PASS model: Run persistence
+PASS model: worker present by name only
+PASS model: false-positive local dwmapi.dll
+PASS model: legitimate SumatraPDF
+PASS model: System32 filename but hash differs
+PASS model: missing access to incident artifact
+PASS model: corrupted IOC JSON rejected
+PASS model: rollback plan and data hash mismatch
+PASS YARA: compile and mock data negative
+PASS Sigma: 5 YAML files and network correlation condition
+PASS static source review and evidence provenance
+These Python fixtures model policy; they do not execute PowerShell or test Windows providers.
+Collect-DLeonaEvidence.ps1: parser OK
+Detect-DLeona.ps1: parser OK
+DLeona.Common.ps1: parser OK
+Invoke-DLeonaResponse.ps1: parser OK
+Remove-DLeona.ps1: parser OK
+Rollback-DLeona.ps1: parser OK
+Verify-DLeonaRemoval.ps1: parser OK

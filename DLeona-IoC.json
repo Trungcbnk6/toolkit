@@ -1,0 +1,1066 @@
+{
+  "SchemaVersion": 1,
+  "Items": [
+    {
+      "Type": "sha256",
+      "Value": "2adafcb1901dce25de4ea8ef91a074f08d547f9eaade8602941128a3c367f7fe",
+      "Name": "DLeonaBoutique2026.zip",
+      "SHA256": "2adafcb1901dce25de4ea8ef91a074f08d547f9eaade8602941128a3c367f7fe",
+      "ExpectedSize": 14653075,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": {},
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "input/DLeonaBoutique2026.zip",
+          "SHA256": "2adafcb1901dce25de4ea8ef91a074f08d547f9eaade8602941128a3c367f7fe",
+          "Location": "whole file"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "unknown",
+      "Classification": "Confirmed malicious",
+      "SafeForAutomaticQuarantine": true,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Nh\u1eadn d\u1ea1ng ch\u00ednh x\u00e1c hi\u1ec7n v\u1eadt thu\u1ed9c g\u00f3i \u0111\u1ed9c h\u1ea1i."
+    },
+    {
+      "Type": "sha256",
+      "Value": "94f2a13e669bb7dc46f39318db6baba0310d8df3009d4ddc23ab58e564a6c14c",
+      "Name": "DLeonaBoutique2026.vhd",
+      "SHA256": "94f2a13e669bb7dc46f39318db6baba0310d8df3009d4ddc23ab58e564a6c14c",
+      "ExpectedSize": 39931904,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": {},
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/zip/DLeonaBoutique2026.vhd",
+          "SHA256": "94f2a13e669bb7dc46f39318db6baba0310d8df3009d4ddc23ab58e564a6c14c",
+          "Location": "whole file"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "unknown",
+      "Classification": "Confirmed malicious",
+      "SafeForAutomaticQuarantine": true,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Nh\u1eadn d\u1ea1ng ch\u00ednh x\u00e1c hi\u1ec7n v\u1eadt thu\u1ed9c g\u00f3i \u0111\u1ed9c h\u1ea1i."
+    },
+    {
+      "Type": "sha256",
+      "Value": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+      "Name": "dwmapi.dll",
+      "SHA256": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+      "ExpectedSize": 36864,
+      "ExpectedSigner": "Unsigned",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "Microsoft Corporation",
+          "FileDescription": "Desktop Window Manager API",
+          "FileVersion": "10.0.26100.0",
+          "InternalName": "dwmapi",
+          "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+          "OriginalFilename": "dwmapi.dll",
+          "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+          "ProductVersion": "10.0.26100.0"
+        },
+        "pdb": [],
+        "cert": [
+          0,
+          0
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/dwmapi.dll",
+          "SHA256": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+          "Location": "whole file"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/dwmapi.dll",
+          "SHA256": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+          "Location": "RVA 0x2701, 0x27fb, 0x281e\u20130x28db, 0x2f20, 0x2fc0",
+          "Evidence": "GetSystemDirectoryW; LoadLibraryW; GetProcAddress"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/dwmapi.dll",
+          "SHA256": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+          "Location": "RVA 0x1ceb, 0x22e0, 0x24ee, 0x2dc7, 0x5310",
+          "Evidence": "GetFileAttributesExW; LoadLibraryW; CreateThread; PdfEngine.dll"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/dwmapi.dll",
+          "SHA256": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+          "Location": "RVA 0x2c24\u20130x2cd3",
+          "Evidence": "Local\\CookieExtract.DwmapiGate"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "proxy DLL",
+      "Classification": "Confirmed malicious",
+      "SafeForAutomaticQuarantine": true,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Nh\u1eadn d\u1ea1ng ch\u00ednh x\u00e1c hi\u1ec7n v\u1eadt thu\u1ed9c g\u00f3i \u0111\u1ed9c h\u1ea1i."
+    },
+    {
+      "Type": "sha256",
+      "Value": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+      "Name": "PdfEngine.dll",
+      "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+      "ExpectedSize": 785408,
+      "ExpectedSigner": "Unsigned",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "Krzysztof Kowalczyk",
+          "FileDescription": "SumatraPDF PDF Engine",
+          "FileVersion": "3.6.1.0",
+          "InternalName": "PdfEngine",
+          "LegalCopyright": "Copyright 2006-2025 all authors (GPLv3)",
+          "OriginalFilename": "PdfEngine.dll",
+          "ProductName": "SumatraPDF",
+          "ProductVersion": "3.6.1"
+        },
+        "pdb": [],
+        "cert": [
+          0,
+          0
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "whole file"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0xb00c, 0x25639, 0x258a9\u20130x258f9",
+          "Evidence": "CreateThread; LoadLibraryW; GetProcAddress; PdfFilter_Apply; PdfFilter_Commit"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x3c5df, 0x43b1c, 0x3485d, 0x350df, 0x385ec\u20130x3865b",
+          "Evidence": "cookies.encrypted_value; logins.password_value; Local State; app_bound_encrypted_key; CryptUnprotectData"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x4ce9d\u20130x4cf43, 0x4ed87\u20130x4edcc, 0x4fe1c, 0x52993, 0x534a5, 0x5443d\u20130x544d5",
+          "Evidence": "CreateRemoteThread; VirtualAllocEx; WriteProcessMemory; remote LoadLibrary; PdfExt.dll; CreateFileMappingW"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x9955e, 0x995b1, 0x995d1, 0x99620, 0x9a657, 0x9a763",
+          "Evidence": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run; SumatraPDF Components; RegSetValueExW"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x93411, 0x9357c, 0x9c89, 0xa011, 0xa5ff, 0x9a060",
+          "Evidence": "PdfWorker.exe; CopyFileW; CreateProcessW; CE_BG_WORKER; HKCU Run"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "loader",
+      "Classification": "Confirmed malicious",
+      "SafeForAutomaticQuarantine": true,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Nh\u1eadn d\u1ea1ng ch\u00ednh x\u00e1c hi\u1ec7n v\u1eadt thu\u1ed9c g\u00f3i \u0111\u1ed9c h\u1ea1i."
+    },
+    {
+      "Type": "sha256",
+      "Value": "24c14ef596f4f4c5a552538c43bb4ff2b0365ce1097e2e80c04320f7c1c479de",
+      "Name": "PdfExt.dll",
+      "SHA256": "24c14ef596f4f4c5a552538c43bb4ff2b0365ce1097e2e80c04320f7c1c479de",
+      "ExpectedSize": 49152,
+      "ExpectedSigner": "Unsigned",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "Krzysztof Kowalczyk",
+          "FileDescription": "SumatraPDF PDF Extension",
+          "FileVersion": "3.6.1.0",
+          "InternalName": "PdfExt",
+          "LegalCopyright": "Copyright 2006-2025 all authors (GPLv3)",
+          "OriginalFilename": "PdfExt.dll",
+          "ProductName": "SumatraPDF",
+          "ProductVersion": "3.6.1"
+        },
+        "pdb": [],
+        "cert": [
+          0,
+          0
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfExt.dll",
+          "SHA256": "24c14ef596f4f4c5a552538c43bb4ff2b0365ce1097e2e80c04320f7c1c479de",
+          "Location": "whole file"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfExt.dll",
+          "SHA256": "24c14ef596f4f4c5a552538c43bb4ff2b0365ce1097e2e80c04320f7c1c479de",
+          "Location": "RVA 0x368d, 0x37d1, 0x37f0\u20130x3814",
+          "Evidence": "CoCreateInstance; IElevator; DecryptData (vtable)"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfExt.dll",
+          "SHA256": "24c14ef596f4f4c5a552538c43bb4ff2b0365ce1097e2e80c04320f7c1c479de",
+          "Location": "RVA 0x4efb, 0x51a1, 0x558d",
+          "Evidence": "Local\\CookieExtractAbe_; OpenFileMappingW; Local\\CookieExtractAbeReady_"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "supporting library",
+      "Classification": "Confirmed malicious",
+      "SafeForAutomaticQuarantine": true,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Nh\u1eadn d\u1ea1ng ch\u00ednh x\u00e1c hi\u1ec7n v\u1eadt thu\u1ed9c g\u00f3i \u0111\u1ed9c h\u1ea1i."
+    },
+    {
+      "Type": "sha256",
+      "Value": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+      "Name": "PdfFilter.dll",
+      "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+      "ExpectedSize": 804864,
+      "ExpectedSigner": "Unsigned",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "Krzysztof Kowalczyk",
+          "FileDescription": "SumatraPDF PDF Filter",
+          "FileVersion": "3.6.1.0",
+          "InternalName": "PdfFilter",
+          "LegalCopyright": "Copyright 2006-2025 all authors (GPLv3)",
+          "OriginalFilename": "PdfFilter.dll",
+          "ProductName": "SumatraPDF",
+          "ProductVersion": "3.6.1"
+        },
+        "pdb": [],
+        "cert": [
+          0,
+          0
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "whole file"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "RVA 0xf759, 0xf880\u20130xf8bc, 0x104c9, 0x10739\u20130x10775",
+          "Evidence": "LoadLibraryW; GetProcAddress; PdfPreview_RunCamera; PdfSearch_CommitPackUpload"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "RVA 0x2c765, 0x2c9e8, 0x31141, 0x6dc97, 0x8bcdf, 0x91ddc",
+          "Evidence": "LevelDB; Discord_Tokens.txt; /api/v9/users/@me; tdata; DuplicateHandle"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "RVA 0x8054c, 0x80eaf, 0x82084, 0x821bc, 0x83e4f",
+          "Evidence": "WMI SoftwareLicensing; OA3; DigitalProductId; WindowsKeys.txt"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "payload",
+      "Classification": "Confirmed malicious",
+      "SafeForAutomaticQuarantine": true,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Nh\u1eadn d\u1ea1ng ch\u00ednh x\u00e1c hi\u1ec7n v\u1eadt thu\u1ed9c g\u00f3i \u0111\u1ed9c h\u1ea1i."
+    },
+    {
+      "Type": "sha256",
+      "Value": "e6efaa09cf01819d8f7c4c2878a933a4ca38a88343c8c7aefafbce5791a92ddc",
+      "Name": "PdfPreview.dll",
+      "SHA256": "e6efaa09cf01819d8f7c4c2878a933a4ca38a88343c8c7aefafbce5791a92ddc",
+      "ExpectedSize": 251904,
+      "ExpectedSigner": "Unsigned",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "Krzysztof Kowalczyk",
+          "FileDescription": "SumatraPDF PDF Preview",
+          "FileVersion": "3.6.1.0",
+          "InternalName": "PdfPreview",
+          "LegalCopyright": "Copyright 2006-2025 all authors (GPLv3)",
+          "OriginalFilename": "PdfPreview.dll",
+          "ProductName": "SumatraPDF",
+          "ProductVersion": "3.6.1"
+        },
+        "pdb": [],
+        "cert": [
+          0,
+          0
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfPreview.dll",
+          "SHA256": "e6efaa09cf01819d8f7c4c2878a933a4ca38a88343c8c7aefafbce5791a92ddc",
+          "Location": "whole file"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfPreview.dll",
+          "SHA256": "e6efaa09cf01819d8f7c4c2878a933a4ca38a88343c8c7aefafbce5791a92ddc",
+          "Location": "RVA 0x1550, 0x16a0, 0x1519d, 0x151d2",
+          "Evidence": "PdfPreview_RunScreenshot; PdfPreview_RunCamera; BitBlt; Media Foundation"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "payload",
+      "Classification": "Confirmed malicious",
+      "SafeForAutomaticQuarantine": true,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Nh\u1eadn d\u1ea1ng ch\u00ednh x\u00e1c hi\u1ec7n v\u1eadt thu\u1ed9c g\u00f3i \u0111\u1ed9c h\u1ea1i."
+    },
+    {
+      "Type": "sha256",
+      "Value": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+      "Name": "PdfSearch.dll",
+      "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+      "ExpectedSize": 489472,
+      "ExpectedSigner": "Unsigned",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "Krzysztof Kowalczyk",
+          "FileDescription": "SumatraPDF PDF Search",
+          "FileVersion": "3.6.1.0",
+          "InternalName": "PdfSearch",
+          "LegalCopyright": "Copyright 2006-2025 all authors (GPLv3)",
+          "OriginalFilename": "PdfSearch.dll",
+          "ProductName": "SumatraPDF",
+          "ProductVersion": "3.6.1"
+        },
+        "pdb": [],
+        "cert": [
+          0,
+          0
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "whole file"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "RVA 0x1b707, 0x3d6fe, 0x3fd3b, 0x41afd, 0x41b7a, 0x424b8",
+          "Evidence": "telegram.config.txt; sendMediaGroup; upload_document; api.telegram.org; WinHttpWriteData"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "RVA 0x429af\u20130x42aaf; data RVA 0x66508/0x66518",
+          "Evidence": "WinHttpQueryHeaders; WinHttpReadData; HTTP 2xx; \"ok\":true"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "payload",
+      "Classification": "Confirmed malicious",
+      "SafeForAutomaticQuarantine": true,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Nh\u1eadn d\u1ea1ng ch\u00ednh x\u00e1c hi\u1ec7n v\u1eadt thu\u1ed9c g\u00f3i \u0111\u1ed9c h\u1ea1i."
+    },
+    {
+      "Type": "mutex",
+      "Value": "Local\\CookieExtract.DwmapiGate",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/dwmapi.dll",
+          "SHA256": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+          "Location": "RVA 0x2c24\u20130x2cd3"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/dwmapi.dll",
+          "SHA256": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+          "Location": "RVA 0x2701, 0x27fb, 0x281e\u20130x28db, 0x2f20, 0x2fc0",
+          "Evidence": "GetSystemDirectoryW; LoadLibraryW; GetProcAddress"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/dwmapi.dll",
+          "SHA256": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+          "Location": "RVA 0x1ceb, 0x22e0, 0x24ee, 0x2dc7, 0x5310",
+          "Evidence": "GetFileAttributesExW; LoadLibraryW; CreateThread; PdfEngine.dll"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/dwmapi.dll",
+          "SHA256": "7856a119872de50f3d5bfa9959022a49d82b6194af2d2f406e54511ca488f22d",
+          "Location": "RVA 0x2c24\u20130x2cd3",
+          "Evidence": "Local\\CookieExtract.DwmapiGate"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "mutex",
+      "Classification": "High-confidence malicious",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Chu\u1ed7i d\u1ef1ng t\u1eeb immediate, \u0111\u01b0a v\u00e0o CreateMutexW."
+    },
+    {
+      "Type": "sha256",
+      "Value": "719f689b34f47be8ca105ce8484948474dafde0e106bab599e4a89326070c3d0",
+      "Name": "DLeonaBoutique2026.exe",
+      "SHA256": "719f689b34f47be8ca105ce8484948474dafde0e106bab599e4a89326070c3d0",
+      "ExpectedSize": 20292984,
+      "ExpectedSigner": "Krzysztof Kowalczyk",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "FileDescription": "SumatraPDF",
+          "FileVersion": "3.6.1",
+          "LegalCopyright": "Copyright 2006-2025 all authors (GPLv3)",
+          "ProductName": "SumatraPDF",
+          "ProductVersion": "3.6.1",
+          "CompanyName": "Krzysztof Kowalczyk"
+        },
+        "pdb": [
+          "C:\\Users\\kjk\\src\\sumatrapdf-3.6\\out\\rel64\\SumatraPDF.pdb"
+        ],
+        "cert": [
+          20282368,
+          10616
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/DLeonaBoutique2026.exe",
+          "SHA256": "719f689b34f47be8ca105ce8484948474dafde0e106bab599e4a89326070c3d0",
+          "Location": "whole file"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/DLeonaBoutique2026.exe",
+          "SHA256": "719f689b34f47be8ca105ce8484948474dafde0e106bab599e4a89326070c3d0",
+          "Location": "PE certificate offset 0x1357c00; IAT RVA 0x697280/0x697288",
+          "Evidence": "SumatraPDF.pdb; DwmExtendFrameIntoClientArea; DwmSetWindowAttribute"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "legitimate executable",
+      "Classification": "Legitimate-but-abused",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Nh\u1eadn d\u1ea1ng EXE ch\u00ednh h\u00e3ng l\u00e0m m\u1ed3i. Hash \u0111\u1ee9ng ri\u00eang kh\u00f4ng ch\u1ec9 ra nhi\u1ec5m."
+    },
+    {
+      "Type": "registry_value",
+      "Value": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SumatraPDF Components",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\SumatraPDF Components",
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x9955e\u20130x99620"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0xb00c, 0x25639, 0x258a9\u20130x258f9",
+          "Evidence": "CreateThread; LoadLibraryW; GetProcAddress; PdfFilter_Apply; PdfFilter_Commit"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x3c5df, 0x43b1c, 0x3485d, 0x350df, 0x385ec\u20130x3865b",
+          "Evidence": "cookies.encrypted_value; logins.password_value; Local State; app_bound_encrypted_key; CryptUnprotectData"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x4ce9d\u20130x4cf43, 0x4ed87\u20130x4edcc, 0x4fe1c, 0x52993, 0x534a5, 0x5443d\u20130x544d5",
+          "Evidence": "CreateRemoteThread; VirtualAllocEx; WriteProcessMemory; remote LoadLibrary; PdfExt.dll; CreateFileMappingW"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x9955e, 0x995b1, 0x995d1, 0x99620, 0x9a657, 0x9a763",
+          "Evidence": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run; SumatraPDF Components; RegSetValueExW"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x93411, 0x9357c, 0x9c89, 0xa011, 0xa5ff, 0x9a060",
+          "Evidence": "PdfWorker.exe; CopyFileW; CreateProcessW; CE_BG_WORKER; HKCU Run"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "registry_value",
+      "Classification": "High-confidence malicious",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": true,
+      "Notes": "\u0110\u01b0\u1eddng kh\u00f3a v\u00e0 t\u00ean value \u0111\u01b0\u1ee3c gi\u1ea3i m\u00e3 v\u00e0 \u0111\u1ed1i chi\u1ebfu v\u1edbi l\u1ec7nh ghi."
+    },
+    {
+      "Type": "named_mapping_prefix",
+      "Value": "Local\\CookieExtractAbe_",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x53311, 0x534a5"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0xb00c, 0x25639, 0x258a9\u20130x258f9",
+          "Evidence": "CreateThread; LoadLibraryW; GetProcAddress; PdfFilter_Apply; PdfFilter_Commit"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x3c5df, 0x43b1c, 0x3485d, 0x350df, 0x385ec\u20130x3865b",
+          "Evidence": "cookies.encrypted_value; logins.password_value; Local State; app_bound_encrypted_key; CryptUnprotectData"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x4ce9d\u20130x4cf43, 0x4ed87\u20130x4edcc, 0x4fe1c, 0x52993, 0x534a5, 0x5443d\u20130x544d5",
+          "Evidence": "CreateRemoteThread; VirtualAllocEx; WriteProcessMemory; remote LoadLibrary; PdfExt.dll; CreateFileMappingW"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x9955e, 0x995b1, 0x995d1, 0x99620, 0x9a657, 0x9a763",
+          "Evidence": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run; SumatraPDF Components; RegSetValueExW"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "RVA 0x93411, 0x9357c, 0x9c89, 0xa011, 0xa5ff, 0x9a060",
+          "Evidence": "PdfWorker.exe; CopyFileW; CreateProcessW; CE_BG_WORKER; HKCU Run"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "named_mapping_prefix",
+      "Classification": "High-confidence malicious",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "T\u00ean v\u00f9ng d\u00f9ng chung. H\u1eadu t\u1ed1 \u0111\u01b0\u1ee3c d\u1ef1ng theo phi\u00ean."
+    },
+    {
+      "Type": "registry_key",
+      "Value": "Software\\CookieExtract\\Route",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": "Software\\CookieExtract\\Route",
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "RVA 0x5e2bd"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "RVA 0x1b707, 0x3d6fe, 0x3fd3b, 0x41afd, 0x41b7a, 0x424b8",
+          "Evidence": "telegram.config.txt; sendMediaGroup; upload_document; api.telegram.org; WinHttpWriteData"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "RVA 0x429af\u20130x42aaf; data RVA 0x66508/0x66518",
+          "Evidence": "WinHttpQueryHeaders; WinHttpReadData; HTTP 2xx; \"ok\":true"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "registry_key",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Ch\u1ec9 b\u00e1o t\u01b0\u01a1ng quan v\u1edbi value FirstDone."
+    },
+    {
+      "Type": "domain",
+      "Value": "api.telegram.org",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "RVA 0x41afd, 0x41b7a"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "RVA 0x1b707, 0x3d6fe, 0x3fd3b, 0x41afd, 0x41b7a, 0x424b8",
+          "Evidence": "telegram.config.txt; sendMediaGroup; upload_document; api.telegram.org; WinHttpWriteData"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "RVA 0x429af\u20130x42aaf; data RVA 0x66508/0x66518",
+          "Evidence": "WinHttpQueryHeaders; WinHttpReadData; HTTP 2xx; \"ok\":true"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "domain",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "D\u1ecbch v\u1ee5 c\u00f4ng c\u1ed9ng. Ch\u1ec9 c\u00f3 gi\u00e1 tr\u1ecb ph\u00e1t hi\u1ec7n khi t\u01b0\u01a1ng quan v\u1edbi b\u1ed9 DLL ho\u1eb7c h\u00e0nh vi upload."
+    },
+    {
+      "Type": "filename",
+      "Value": "Discord_Tokens.txt",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "RVA 0x31141, 0x3460a"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "RVA 0xf759, 0xf880\u20130xf8bc, 0x104c9, 0x10739\u20130x10775",
+          "Evidence": "LoadLibraryW; GetProcAddress; PdfPreview_RunCamera; PdfSearch_CommitPackUpload"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "RVA 0x2c765, 0x2c9e8, 0x31141, 0x6dc97, 0x8bcdf, 0x91ddc",
+          "Evidence": "LevelDB; Discord_Tokens.txt; /api/v9/users/@me; tdata; DuplicateHandle"
+        },
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "RVA 0x8054c, 0x80eaf, 0x82084, 0x821bc, 0x83e4f",
+          "Evidence": "WMI SoftwareLicensing; OA3; DigitalProductId; WindowsKeys.txt"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "filename",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "T\u00ean \u0111\u1ea7u ra c\u1ee7a nh\u00e1nh thu th\u1eadp Discord."
+    },
+    {
+      "Type": "worker",
+      "Value": "PdfWorker.exe",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "0x72e7; CopyFileW 0x93411"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "behavioral indicator",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Requires independent correlation."
+    },
+    {
+      "Type": "command_marker",
+      "Value": "--ce-startup",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "0x685d"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "behavioral indicator",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Requires independent correlation."
+    },
+    {
+      "Type": "environment_marker",
+      "Value": "CE_BG_WORKER",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "0x5b6d"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "behavioral indicator",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Requires independent correlation."
+    },
+    {
+      "Type": "mutex",
+      "Value": "Local\\CookieExtract.Pipeline",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfEngine.dll",
+          "SHA256": "349716d654eaa74832423bfc432a5e516fb343fb993b26357c9f7f9279159ada",
+          "Location": "0x8a4cd"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "behavioral indicator",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Requires independent correlation."
+    },
+    {
+      "Type": "filename",
+      "Value": "WindowsKeys.txt",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "0x83e4f"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "behavioral indicator",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Requires independent correlation."
+    },
+    {
+      "Type": "filename",
+      "Value": "Processes.txt",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfFilter.dll",
+          "SHA256": "3d999afd3398e7a53d88837464cf2a1061b05df06b81fc8691c6d7f6b1afc44a",
+          "Location": "0x5017d"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "behavioral indicator",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Requires independent correlation."
+    },
+    {
+      "Type": "filename",
+      "Value": "telegram.config.txt",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "0x1b707"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "behavioral indicator",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Requires independent correlation."
+    },
+    {
+      "Type": "filename_pattern",
+      "Value": "*_Data.zip",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "file offset 0x64b90"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "behavioral indicator",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Requires independent correlation."
+    },
+    {
+      "Type": "registry_marker",
+      "Value": "FirstDone",
+      "Name": null,
+      "SHA256": null,
+      "ExpectedSize": null,
+      "ExpectedSigner": null,
+      "ExpectedMetadata": null,
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/PdfSearch.dll",
+          "SHA256": "871de21fbb2b242d681a75f37f26d0a0c9045a6ae326fd1f02d7819e14b1886c",
+          "Location": "0x5d395; 0x5d9af"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "behavioral indicator",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Requires independent correlation."
+    },
+    {
+      "Type": "sha256",
+      "Value": "98bd10127ef10a8dbc2456adf02fc90e7988d6adfe844291471bf8938ed42b32",
+      "Name": "winsqlite3.dll",
+      "SHA256": "98bd10127ef10a8dbc2456adf02fc90e7988d6adfe844291471bf8938ed42b32",
+      "ExpectedSize": 1115904,
+      "ExpectedSigner": "Microsoft Windows 3rd party Component",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "SQLite Development Team",
+          "FileDescription": "SQLite is a software library that implements a self-contained, serverless, zero-configuration, transactional SQL database engine.",
+          "FileVersion": "3.51.1",
+          "InternalName": "winsqlite3",
+          "LegalCopyright": "http://www.sqlite.org/copyright.html",
+          "ProductName": "SQLite",
+          "ProductVersion": "3.51.1",
+          "SourceId": "2025-11-28 17:28:25 281fc0e9afc38674b9b0991943b9e9d1e64c6cbdb133d35f6f5c87ff6af38a88"
+        },
+        "pdb": [
+          "winsqlite3.pdb"
+        ],
+        "cert": [
+          1105920,
+          9984
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/winsqlite3.dll",
+          "SHA256": "98bd10127ef10a8dbc2456adf02fc90e7988d6adfe844291471bf8938ed42b32",
+          "Location": "whole file; embedded certificate"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "supporting library",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Signed bundle companion. Only quarantine as part of a confirmed exact side-loading bundle."
+    },
+    {
+      "Type": "sha256",
+      "Value": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+      "Name": "msvcp140.dll",
+      "SHA256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+      "ExpectedSize": 557728,
+      "ExpectedSigner": "Microsoft Windows Software Compatibility Publisher",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "Microsoft Corporation",
+          "FileDescription": "Microsoft\u00ae C Runtime Library",
+          "FileVersion": "14.44.35211.0",
+          "InternalName": "msvcp140.dll",
+          "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+          "OriginalFilename": "msvcp140.dll",
+          "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+          "ProductVersion": "14.44.35211.0"
+        },
+        "pdb": [
+          "D:\\a\\_work\\1\\s\\binaries\\amd64ret\\bin\\amd64\\\\msvcp140.amd64.pdb"
+        ],
+        "cert": [
+          537088,
+          20640
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/msvcp140.dll",
+          "SHA256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+          "Location": "whole file; embedded certificate"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "legitimate runtime",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Signed bundle companion. Only quarantine as part of a confirmed exact side-loading bundle."
+    },
+    {
+      "Type": "sha256",
+      "Value": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "Name": "vcruntime140.dll",
+      "SHA256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "ExpectedSize": 124544,
+      "ExpectedSigner": "Microsoft Windows Software Compatibility Publisher",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "Microsoft Corporation",
+          "FileDescription": "Microsoft\u00ae C Runtime Library",
+          "FileVersion": "14.44.35211.0",
+          "InternalName": "vcruntime140.dll",
+          "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+          "OriginalFilename": "vcruntime140.dll",
+          "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+          "ProductVersion": "14.44.35211.0"
+        },
+        "pdb": [
+          "D:\\a\\_work\\1\\s\\binaries\\amd64ret\\bin\\amd64\\\\vcruntime140.amd64.pdb"
+        ],
+        "cert": [
+          103936,
+          20608
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/vcruntime140.dll",
+          "SHA256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+          "Location": "whole file; embedded certificate"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "legitimate runtime",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Signed bundle companion. Only quarantine as part of a confirmed exact side-loading bundle."
+    },
+    {
+      "Type": "sha256",
+      "Value": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+      "Name": "vcruntime140_1.dll",
+      "SHA256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+      "ExpectedSize": 49792,
+      "ExpectedSigner": "Microsoft Windows Software Compatibility Publisher",
+      "ExpectedMetadata": {
+        "machine": 34404,
+        "version": {
+          "CompanyName": "Microsoft Corporation",
+          "FileDescription": "Microsoft\u00ae C Runtime Library",
+          "FileVersion": "14.44.35211.0",
+          "InternalName": "vcruntime140_1.dll",
+          "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+          "OriginalFilename": "vcruntime140_1.dll",
+          "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+          "ProductVersion": "14.44.35211.0"
+        },
+        "pdb": [
+          "D:\\a\\_work\\1\\s\\binaries\\amd64ret\\bin\\amd64\\\\vcruntime140_1.amd64.pdb"
+        ],
+        "cert": [
+          29184,
+          20608
+        ]
+      },
+      "ExpectedPathPattern": null,
+      "SourceEvidence": [
+        {
+          "File": "evidence/vhd/INFOJOB/vcruntime140_1.dll",
+          "SHA256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+          "Location": "whole file; embedded certificate"
+        }
+      ],
+      "Confidence": "high",
+      "Role": "legitimate runtime",
+      "Classification": "Contextual",
+      "SafeForAutomaticQuarantine": false,
+      "SafeForAutomaticRegistryRemoval": false,
+      "Notes": "Signed bundle companion. Only quarantine as part of a confirmed exact side-loading bundle."
+    }
+  ]
+}

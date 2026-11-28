@@ -1,0 +1,29 @@
+title: DLeona named PDF module loaded in suspected host
+id: 52131ece-35a6-5732-9ab5-bb315a02ebac
+status: experimental
+description: Path and filename heuristic. Prefer the exact hash rule where available.
+logsource:
+  product: windows
+  category: image_load
+detection:
+  host:
+    Image|endswith:
+    - \DLeonaBoutique2026.exe
+    - \PdfWorker.exe
+  module:
+    ImageLoaded|endswith:
+    - \dwmapi.dll
+    - \PdfEngine.dll
+    - \PdfExt.dll
+    - \PdfFilter.dll
+    - \PdfPreview.dll
+    - \PdfSearch.dll
+  system:
+    ImageLoaded|contains:
+    - \Windows\System32\
+    - \Windows\SysWOW64\
+    - \Windows\WinSxS\
+  condition: host and module and not system
+falsepositives:
+- Renamed legitimate software or authorized incident validation
+level: high
