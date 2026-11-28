@@ -21,3 +21,7 @@
 ## Quy trình Defender
 
 Sau khi bảo toàn bằng chứng và theo chính sách kết nối của tổ chức, cập nhật security intelligence trong Windows Security. Chạy Full Scan, tiếp theo Microsoft Defender Offline Scan để kiểm tra trong lần khởi động riêng. Chạy Microsoft Safety Scanner ở chế độ Full Scan nếu đã lấy bản chính thức theo quy trình được duyệt. Có thể dùng scanner second-opinion nếu tổ chức cho phép. Sau reboot, xem Protection History rồi chạy Verify. Kit chỉ đọc trạng thái và kết quả Defender. Kết quả không phát hiện của Defender không chứng minh hệ thống đáng tin cậy hoàn toàn.
+
+## Xóa vĩnh viễn tệp xác nhận trong quarantine
+
+`Clear-DLeonaQuarantine.ps1` mặc định chỉ in danh sách. Dùng kết quả Verify sau reboot đã hoàn thành lượt thứ hai với `-SecondPostBootPass`, đường dẫn quarantine run và digest rollback đã lưu độc lập. Chỉ khi không còn cần bằng chứng hoặc rollback, thêm `-PurgeConfirmed -WhatIf` để xem trước. Bỏ `-WhatIf` mới cho phép xóa. Chỉ các hash độc hại đã xác nhận trong quarantine đủ điều kiện. Tệp hợp pháp, nhật ký và manifest được giữ lại. Sau purge, rollback đầy đủ của lượt xử lý có thể không còn khả dụng.
