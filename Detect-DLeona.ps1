@@ -59,6 +59,7 @@ try {
     $depth=4
     if ($Full -or $OfflineRoot -or $ScanAllFixedDrives) { $depth=[int]::MaxValue }
     $seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    Write-Host ('[{0:HH:mm:ss}] Detect: filesystem scan across {1} root(s)' -f (Get-Date),$roots.Count)
     Get-DLTree $roots $depth $issues | ForEach-Object {
         $f=$_
         if ($seen.Add($f.FullName)) {
@@ -112,6 +113,7 @@ try {
         }
     }
     if (!$OfflineRoot) {
+        Write-Host ('[{0:HH:mm:ss}] Detect: runtime and persistence' -f (Get-Date))
         try {
             foreach ($r in Get-DLRegistry) {
                 $target=Get-DLTarget ([string]$r.Data)
@@ -220,6 +222,7 @@ try {
     if ($affectedSids.Count -gt 1) { Add-Row 'Critical' 'MultipleUserPerspectives' ($affectedSids -join ',') '' 'Confirmed Run values for more than one user SID.' }
     foreach ($p in $denied | Select-Object -Unique) { Add-Row 'Critical' 'InaccessibleIncidentArtifact' $p '' 'Named incident artifact could not be examined.' }
     $summary=Get-DLSummary $rows -Reimage:$ReimageCriteriaObserved
+    Write-Host ('[{0:HH:mm:ss}] Detect: write reports' -f (Get-Date))
     $dir=New-DLDir $OutputPath 'detect'
     $boot=if (!$OfflineRoot) { try { (Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime().ToString('o') } catch { $issues.Add("Boot time: $_"); $null } }
     $result=[pscustomobject]@{Host=$env:COMPUTERNAME;TimeUtc=[DateTime]::UtcNow.ToString('o');BootUtc=$boot;OfflineRoot=$OfflineRoot;Roots=$roots;Code=$summary.Code;Verdict=$summary.Verdict;ScoreMethod=$summary.ScoreMethod;Findings=@($rows.ToArray());CoverageIssues=@($issues.ToArray());Complete=(@($issues | Where-Object { $_ -notmatch '^Limitation:' }).Count -eq 0);Directory=$dir}

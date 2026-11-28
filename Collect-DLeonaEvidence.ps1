@@ -6,7 +6,8 @@ $dir=New-DLDir $OutputPath 'evidence'
 $issues=[Collections.Generic.List[string]]::new()
 $data=[ordered]@{}
 function Capture([string]$Name,[scriptblock]$Reader) {
-    if ($VerboseLogging) { Write-Verbose $Name -Verbose }
+    Write-Host ('[{0:HH:mm:ss}] Collect: {1}' -f (Get-Date),$Name)
+    if ($VerboseLogging) { Write-Verbose "Evidence directory: $dir" -Verbose }
     try { $data[$Name]=@(& $Reader) }
     catch { $issues.Add("$Name : $_") }
 }
@@ -100,10 +101,12 @@ if ($IncludeEventLogs) {
     }
 }
 try {
+    Write-Host ('[{0:HH:mm:ss}] Collect: quick IOC scan' -f (Get-Date))
     $scan=& (Join-Path $PSScriptRoot 'Detect-DLeona.ps1') -Quick -OutputPath $OutputPath -AdditionalRoots $AdditionalRoots -IncludeHistoricalArtifacts:$IncludeEventLogs -PassThru
     $data.IocMatches=$scan.Findings
     $data.DetectorCoverage=$scan.CoverageIssues
 } catch { $issues.Add("Detection: $_") }
+Write-Host ('[{0:HH:mm:ss}] Collect: write evidence files' -f (Get-Date))
 $data.CoverageIssues=@($issues.ToArray())
 Save-DLJson $data (Join-Path $dir 'evidence.json')
 if ($data.Contains('FileTimeline') -and $data.FileTimeline.Count) {
