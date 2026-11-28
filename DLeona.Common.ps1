@@ -69,14 +69,22 @@ function Assert-DLPath([string]$Path,[switch]$AllowMissingLeaf) {
 }
 function Get-DLTree([string[]]$Roots,[int]$Depth,$Issues) {
     $queue = [Collections.Generic.Stack[object]]::new()
+    $visited = @{}
     foreach ($root in $Roots | Select-Object -Unique) {
-        if ($root -and (Test-Path -LiteralPath $root -PathType Container)) { $queue.Push(@($root,0)) }
+        if ($root) { $queue.Push(@($root,0)) }
     }
     while ($queue.Count) {
         $node = $queue.Pop()
         try {
             $dir = Get-Item -LiteralPath $node[0] -Force
-            if ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+            if (!$dir.PSIsContainer) { throw 'Expected a scan directory' }
+            if ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                if ($node[1] -eq 0) { $Issues.Add("Skipped reparse root: $($dir.FullName)") }
+                continue
+            }
+            $remaining = if ($Depth -eq [int]::MaxValue) { $Depth } else { $Depth - $node[1] }
+            if ($visited.ContainsKey($dir.FullName) -and $visited[$dir.FullName] -ge $remaining) { continue }
+            $visited[$dir.FullName] = $remaining
             foreach ($item in Get-ChildItem -LiteralPath $dir.FullName -Force) {
                 if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
                 if (!$item.PSIsContainer) { $item }
@@ -91,22 +99,31 @@ function Get-DLRoots([switch]$Full,[switch]$All,[string]$OfflineRoot,[string[]]$
         if (!$drive.PSIsContainer -or $drive.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Invalid offline directory' }
         return $drive.FullName
     }
-    if ($All) { return [IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' -and $_.IsReady } | ForEach-Object Name }
+    if ($All) {
+        $fixed = @([IO.DriveInfo]::GetDrives() | Where-Object DriveType -eq Fixed | ForEach-Object Name)
+        if (!$fixed.Count) { throw 'No fixed drives found' }
+        return (($fixed + @($AdditionalRoots)) | Where-Object { $_ } | Select-Object -Unique)
+    }
     $roots = @($env:TEMP,$env:LOCALAPPDATA,$env:APPDATA,$env:ProgramData,(Get-Location).Path) + $AdditionalRoots
     if ($Full) { $roots += Join-Path $env:SystemDrive 'Users' }
     elseif ($env:USERPROFILE) { $roots += 'Downloads','Desktop','Documents' | ForEach-Object { Join-Path $env:USERPROFILE $_ } }
     $roots | Where-Object { $_ } | Select-Object -Unique
 }
-function Get-DLRegistry {
+function Get-DLRegistry($Issues) {
     $hives = @('Registry::HKEY_LOCAL_MACHINE')
     $hives += Get-ChildItem Registry::HKEY_USERS | Where-Object PSChildName -Match '^S-1-5-21-[0-9-]+$' | ForEach-Object { 'Registry::'+$_.Name }
     foreach ($hive in $hives) {
         foreach ($part in @($DLRun,($DLRun+'Once'),$DLRoute,('Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run'),('Software\WOW6432Node\Microsoft\Windows\CurrentVersion\RunOnce'))) {
             $path = "$hive\$part"
-            if (!(Test-Path -LiteralPath $path)) { continue }
-            $key = Get-Item -LiteralPath $path
-            foreach ($name in $key.GetValueNames()) {
-                [pscustomobject]@{Path=$path; Key=$key.Name; Name=$name; Data=$key.GetValue($name,$null,[Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames); Kind=[string]$key.GetValueKind($name)}
+            try {
+                if (!(Test-Path -LiteralPath $path)) { continue }
+                $key = Get-Item -LiteralPath $path
+                foreach ($name in $key.GetValueNames()) {
+                    [pscustomobject]@{Path=$path; Key=$key.Name; Name=$name; Data=$key.GetValue($name,$null,[Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames); Kind=[string]$key.GetValueKind($name)}
+                }
+            } catch {
+                if ($null -eq $Issues) { throw }
+                $Issues.Add("Registry $path : $_")
             }
         }
     }
@@ -118,6 +135,26 @@ function Get-DLSummary($Rows,[switch]$Reimage) {
     if ($Reimage) { $rank=50 }
     $label=@{0='Clean';10='Sample present, no execution evidence';20='Execution suspected';30='Infection confirmed';40='Active infection';50='Reimage required'}
     [pscustomobject]@{Code=$rank;Verdict=$label[$rank];ScoreMethod='Maximum evidence tier: context 0, exact sample on disk 10, heuristic or historical 20, confirmed historical 30, active or matched Run 40, critical 50'}
+}
+# ASCII markers from the PdfSearch and PdfFilter rules in DLeona.yar.
+function Get-DLVariantRole([string]$Path) {
+    $limit = 2MB
+    $stream = [IO.File]::Open($Path,'Open','Read','ReadWrite')
+    try {
+        if ($stream.Length -lt 2 -or $stream.Length -gt $limit -or
+            $stream.ReadByte() -ne 77 -or $stream.ReadByte() -ne 90) { return }
+        $reader = [IO.BinaryReader]::new($stream)
+        try { $bytes = $reader.ReadBytes([int]$stream.Length - 2) } finally { $reader.Dispose() }
+    } finally { $stream.Dispose() }
+    $body = [Text.Encoding]::ASCII.GetString($bytes)
+    if ($body.Contains('PdfSearch_CommitPackUpload') -and $body.Contains('SendMultipartFile') -and
+        $body.Contains('PostWithRetry') -and $body.Contains('upload_document') -and $body.Contains('WinHttpWriteData')) { return 'PdfSearch' }
+    if ($body.Contains('PdfFilter_Apply') -and $body.Contains('PdfPreview_RunScreenshot') -and
+        $body.Contains('PdfSearch_CommitPackUpload') -and $body.Contains('RunSidePasses@filter_side@pdfx@@') -and
+        $body.Contains('RunAuthPass@dc@pdfx@@')) { return 'PdfFilter' }
+}
+function Get-DLUnresolved($Findings) {
+    $Findings | Where-Object Kind -in 'PossibleVariantBundle','VariantMarkers','DeploymentDllName','WorkerName','WorkerProcess','LocalModuleName','PersistenceReference','UnconfirmedRun','Mutex'
 }
 function Protect-DLText([string]$Text) {
     $Text -replace '\b\d{6,}:[A-Za-z0-9_-]{16,}\b','[redacted bot credential]' -replace '(?i)(\b(?:password|passwd|token|secret|api[_-]?key)\s*(?:=|:)\s*)(?:"[^"]*"|[^\s&;]+)','$1[redacted]'

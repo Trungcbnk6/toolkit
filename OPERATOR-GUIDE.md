@@ -4,7 +4,7 @@
 
 1. Giữ máy cách ly mạng theo quy trình IR. Chọn thư mục lưu evidence cục bộ có ACL phù hợp và đủ chỗ. Báo cáo chứa dữ liệu vận hành, tên người dùng và đường dẫn. Không công khai ZIP collector.
 2. Collector hỗ trợ `-OutputPath`, `-IncludeEventLogs`, `-IncludePrefetch`, `-VerboseLogging` và `-AdditionalRoots`. Lưu manifest và ZIP cùng hồ sơ vụ việc.
-3. Detector có `-Quick` mặc định, `-Full`, `-IncludeHistoricalArtifacts`, `-ScanAllFixedDrives`, `-AdditionalRoots` và catalog ghim SHA-256. Full thêm cây Users và bỏ giới hạn độ sâu. Toàn ổ có thể chậm. Chạy detector trực tiếp để nhận exit code 0/10/20/30/40/50/90. Exit 0 gắn nhãn Clean theo hợp đồng, chỉ có nghĩa không có bằng chứng từ phần được khảo sát. Xem `CoverageIssues`.
+3. Detector có `-Quick` mặc định, `-Full`, `-IncludeHistoricalArtifacts`, `-ScanAllFixedDrives`, `-AdditionalRoots` và catalog ghim SHA-256. Full thêm cây Users và bỏ giới hạn độ sâu. Dùng `-ScanAllFixedDrives` cùng audit, remediation và verify để giữ phạm vi quét mọi ổ cố định. Báo cáo liệt kê các root và số lượt tệp đã duyệt. Nếu biết thư mục trên ổ tháo rời đang gắn, thêm `-AdditionalRoots` với đường dẫn cục bộ. Ổ đã rút không nằm trong phạm vi. Không gắn lại VHD mẫu. Chạy detector trực tiếp để nhận exit code 0/10/20/30/40/50/90. Exit 0 gắn nhãn Clean theo hợp đồng, chỉ có nghĩa không có bằng chứng từ phần được khảo sát. Xem `CoverageIssues`.
 4. Để quét offline, dùng `.\Detect-DLeona.ps1 -Full -OfflineRoot E:\ -OutputPath C:\IR\DLeona`. Gắn ổ theo quy trình pháp chứng của tổ chức, tốt nhất ở chế độ chỉ đọc. Chế độ này khảo sát hệ thống tệp thay vì sửa hay nạp hive.
 
 ## Cách ly và phục hồi
@@ -24,4 +24,11 @@ Sau khi bảo toàn bằng chứng và theo chính sách kết nối của tổ 
 
 ## Xóa vĩnh viễn tệp xác nhận trong quarantine
 
-`Clear-DLeonaQuarantine.ps1` mặc định chỉ in danh sách. Dùng kết quả Verify sau reboot đã hoàn thành lượt thứ hai với `-SecondPostBootPass`, đường dẫn quarantine run và digest rollback đã lưu độc lập. Chỉ khi không còn cần bằng chứng hoặc rollback, thêm `-PurgeConfirmed -WhatIf` để xem trước. Bỏ `-WhatIf` mới cho phép xóa. Chỉ các hash độc hại đã xác nhận trong quarantine đủ điều kiện. Tệp hợp pháp, nhật ký và manifest được giữ lại. Sau purge, rollback đầy đủ của lượt xử lý có thể không còn khả dụng.
+`Clear-DLeonaQuarantine.ps1` mặc định chỉ in danh sách. Dùng kết quả Verify sau reboot đã hoàn thành lượt thứ hai với `-SecondPostBootPass -PreviousVerificationPath` trỏ đến báo cáo Verify lượt đầu, đường dẫn quarantine run và digest rollback đã lưu độc lập. Chỉ khi không còn cần bằng chứng hoặc rollback, thêm `-PurgeConfirmed -WhatIf` để xem trước. Bỏ `-WhatIf` mới cho phép xóa. Chỉ các hash độc hại đã xác nhận trong quarantine đủ điều kiện. Tệp hợp pháp, nhật ký và manifest được giữ lại. Sau purge, rollback đầy đủ của lượt xử lý có thể không còn khả dụng.
+
+## Đọc audit trên máy đã được Defender cách ly DLL
+
+- `audit-plan.json` liệt kê `Files` và `Registry` đủ điều kiện xử lý. `ReviewOnly` liệt kê mục còn đáng ngờ. Nếu không có mục đủ điều kiện, chuyển sang bước xác minh sau reboot. Giữ baseline của lần audit trước reboot.
+- Với Run chưa xác nhận, đọc dữ liệu thực và trạng thái đích. Một tên worker, DLL lẻ tại thư mục worker đã quan sát, hoặc bộ dấu chuỗi PdfFilter/PdfSearch có hash mới cần điều tra thủ công. Kiểm tra coverage riêng.
+- Bản ghi sự kiện Defender 1116/1117 có tên worker và DLL giúp xác định thời điểm sự cố và hành động của Defender. Prefetch, UserAssist và sự kiện cũ có thể tồn tại sau xử lý. DNS hoặc tên ZIP chỉ mô tả ngữ cảnh. Giữ các mục đó trong hồ sơ.
+- Verify báo `Verification incomplete` nếu có lỗi quét chưa giải quyết hoặc trạng thái Defender không kiểm tra được. Mở `detection.txt` để xem đường dẫn và lỗi cụ thể. Một thư mục được Windows bảo vệ có thể giải thích lỗi truy cập. Tránh đổi ACL để ép công cụ đọc. Nếu thấy worker hoặc DLL quay lại, giữ máy cách ly và bảo toàn báo cáo mới.

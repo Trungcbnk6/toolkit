@@ -19,9 +19,10 @@ Assert-DLManifest $VerificationPath 'verification.json'
 Assert-DLManifest $VerificationPath 'detection.json'
 $verified=Get-Content -LiteralPath (Join-Path $VerificationPath 'verification.json') -Raw | ConvertFrom-Json
 $scan=Get-Content -LiteralPath (Join-Path $VerificationPath 'detection.json') -Raw | ConvertFrom-Json
-if ($verified.Baseline -ne $plan.Baseline -or $scan.Host -ne $plan.Host -or
+if ($verified.Baseline -ne $plan.Baseline -or $verified.QuarantineRun -ne $q -or $scan.Host -ne $plan.Host -or
     $verified.Verdict -ne 'No known active IOC detected' -or
-    !$verified.RebootVerified -or !$verified.SecondPassOperatorAttested -or !$scan.Complete) {
+    !$verified.RebootVerified -or !$verified.SecondPassOperatorAttested -or !$verified.PassClear -or
+    !$verified.PreviousVerification -or !$scan.Complete) {
     throw 'A complete second post-reboot verification for this remediation baseline is required'
 }
 $boot=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime().ToString('o')

@@ -10,6 +10,9 @@ PASS model: missing access to incident artifact
 PASS model: corrupted IOC JSON rejected
 PASS model: rollback plan and data hash mismatch
 PASS YARA: compile and mock data negative
+PASS synthetic signature positives and partial/non-MZ negatives: PdfFilter
+PASS synthetic signature positives and partial/non-MZ negatives: PdfSearch
+PASS static regression guards: audit scope, review-only findings, history, incomplete coverage and two distinct scans
 PASS Sigma: 5 YAML files and network correlation condition
 PASS static source review and evidence provenance
 These Python fixtures model policy; they do not execute PowerShell or test Windows providers.
@@ -21,4 +24,4 @@ Invoke-DLeonaResponse.ps1: parser OK
 Remove-DLeona.ps1: parser OK
 Rollback-DLeona.ps1: parser OK
 Verify-DLeonaRemoval.ps1: parser OK
-PASS Split-Path literal parent fixture
+43 inventory rows verified

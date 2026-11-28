@@ -4,7 +4,7 @@ param([switch]$AuditOnly,[switch]$Remediate,
     [string]$QuarantinePath=(Join-Path $env:ProgramData 'DLeonaQuarantine'),
     [string]$EvidencePath,[switch]$ForceConfirmedOnly,[switch]$CreateRestorePoint,
     [switch]$NoRestorePoint,[switch]$VerboseLogging,[switch]$ReimageCriteriaObserved,
-    [string]$OutputPath=(Get-Location).Path,[string[]]$AdditionalRoots=@())
+    [string]$OutputPath=(Get-Location).Path,[string[]]$AdditionalRoots=@(),[switch]$ScanAllFixedDrives)
 . (Join-Path $PSScriptRoot 'DLeona.Common.ps1')
 # ShouldProcess gates state mutations. Audit artifacts remain available under WhatIf.
 $simulate=[bool]$WhatIfPreference
@@ -12,11 +12,11 @@ $WhatIfPreference=$false
 if ($Remediate -and $AuditOnly) { throw 'Select one mode' }
 if ($CreateRestorePoint -and $NoRestorePoint) { throw 'Select one restore-point option' }
 $catalog=@(Get-DLIoc $IoCPath)
-$scan=& (Join-Path $PSScriptRoot 'Detect-DLeona.ps1') -Full -IoCPath $IoCPath -AdditionalRoots $AdditionalRoots -OutputPath $OutputPath -ReimageCriteriaObserved:$ReimageCriteriaObserved -PassThru
+$scan=& (Join-Path $PSScriptRoot 'Detect-DLeona.ps1') -Full -IoCPath $IoCPath -AdditionalRoots $AdditionalRoots -OutputPath $OutputPath -ScanAllFixedDrives:$ScanAllFixedDrives -ReimageCriteriaObserved:$ReimageCriteriaObserved -PassThru
 $files=@($scan.Findings | Where-Object Kind -in 'ExactFile','BundleHost','BundleCompanion','ProcessHash','LoadedModuleHash','ConfirmedRun' |
     Where-Object { $_.SHA256 -and $_.Path -and !(Test-DLProtected $_.Path) } | Sort-Object Path -Unique)
 $run=@($scan.Findings | Where-Object { $_.Kind -eq 'ConfirmedRun' -and $_.Detail -match '^Registry::HKEY_USERS\\S-1-5-21-' })
-$actions=[pscustomobject]@{Audit=$true;Detection=$scan.Directory;Files=$files;Registry=$run;AutomaticScope='Exact catalog hashes; exact Run target; signed host only in the matched side-loading bundle'}
+$actions=[pscustomobject]@{Audit=$true;Detection=$scan.Directory;Files=$files;Registry=$run;ReviewOnly=@(Get-DLUnresolved $scan.Findings);CoverageIssues=$scan.CoverageIssues;AutomaticScope='Exact catalog hashes; exact Run target; signed host only in the matched side-loading bundle'}
 Save-DLJson $actions (Join-Path $scan.Directory 'audit-plan.json')
 Write-DLManifest $scan.Directory
 Write-Host "Audit plan: $($scan.Directory)"
@@ -150,9 +150,9 @@ try {
     Write-Warning $_.ToString()
 }
 try {
-    $post=& (Join-Path $PSScriptRoot 'Detect-DLeona.ps1') -Full -IoCPath $IoCPath -OutputPath $OutputPath -AdditionalRoots $AdditionalRoots -QuarantineRunPath $q -PassThru
+    $post=& (Join-Path $PSScriptRoot 'Detect-DLeona.ps1') -Full -IoCPath $IoCPath -OutputPath $OutputPath -AdditionalRoots $scan.Roots -ScanAllFixedDrives:$ScanAllFixedDrives -QuarantineRunPath $q -PassThru
     $verdict='Remediation completed, verification pending'
-    if ($failed -or !$post.Complete -or @($post.Findings | Where-Object { $_.Level -eq 'Active' -or $_.Kind -eq 'ExactFile' }).Count) { $verdict='Remediation incomplete' }
+    if ($failed -or !$post.Complete -or @(Get-DLUnresolved $post.Findings).Count -or @($post.Findings | Where-Object { $_.Level -eq 'Active' -or $_.Kind -eq 'ExactFile' }).Count) { $verdict='Remediation incomplete' }
     if ($post.Code -eq 50) { $verdict='Reimage required' }
     Save-DLJson ([pscustomobject]@{Verdict=$verdict;Baseline=$scan.Directory;Evidence=$EvidencePath;Post=$post;RollbackSHA256=$planHash}) (Join-Path $q 'post-remediation.json')
     Write-Host "$verdict | Reboot manually before verification."
